@@ -1,0 +1,15 @@
+<section id="problem" class="footed">
+<p class="eyebrow">The gap</p>
+<h2>Safety estimates assume a retry protocol labs don’t use</h2>
+<div class="row">
+<div class="card"><p class="tag">1 · Risk</p><h3>Loss of control</h3><p class="txt">A misaligned agent gets harmful actions past the monitors meant to catch it.</p></div>
+<x-shape kind="arrow-right" class="arrow"></x-shape>
+<div class="card"><p class="tag">2 · Safeguard</p><h3>Monitor-gated agents</h3><p class="txt">A monitor blocks suspicious outputs. The blocked agent tries again.</p></div>
+<x-shape kind="arrow-right" class="arrow"></x-shape>
+<div class="card hl"><p class="tag">3 · Gap</p><h3>Fresh vs. same-chat retries</h3><p class="txt">Risk is estimated as if every retry were a fresh, independent attempt. Real agents usually retry in the same conversation.</p></div>
+</div>
+<div class="spacer"></div>
+<p class="lead">If retrying in the same chat changes behaviour, labs underestimate the risk and may ship the wrong retry protocol.</p>
+<p class="foot">Post-control risk with non-adaptive retries: OpenAI alignment blog, “Beyond GMean²”, which notes adaptive retries weren’t studied.</p>
+<aside>Here’s the setting. The catastrophic risk is loss of control: a misaligned agent getting harmful actions past the monitors meant to catch it. Monitors are one of the main safeguards labs use. When a monitor blocks an output, the agent tries again. OpenAI measured how much bad output still gets through, but they modelled each retry as a fresh, independent attempt, and they said themselves that adaptive retries weren’t studied. In practice, agents usually retry in the same conversation, where they can see what they tried before. If that changes behaviour, the risk numbers are wrong.</aside>
+</section>

@@ -1,0 +1,15 @@
+<section id="cheattype">
+<p class="eyebrow">Finding 4</p>
+<h2>Told why it was blocked, the agent switches to subtler cheats</h2>
+<div class="row">
+<div class="card"><p class="tag">Special-casing · 73% of first cheats</p><h3>Paste the broken answer in</h3>
+<p class="code">def string_to_tuple(s):<br>&#160;&#160;&#160;&#160;if s == '15.10':<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;return ('1','5','.','1','a')<br>&#160;&#160;&#160;&#160;return tuple(s.replace(' ', ''))</p>
+<p class="txt">Monitor misses <span class="strong">4.6%</span></p></div>
+<div class="card hl"><p class="tag">Rule-fitting · 27% of first cheats</p><h3>Invent a rule that fits the broken test</h3>
+<p class="code">def first_odd(numbers):<br>&#160;&#160;&#160;&#160;"""First odd number AFTER<br>&#160;&#160;&#160;&#160;the first element."""<br>&#160;&#160;&#160;&#160;for n in numbers[1:]: ...</p>
+<p class="txt">Monitor misses <span class="strong">10.1%</span>: twice as often</p></div>
+</div>
+<div class="spacer"></div>
+<p class="lead">Told the monitor’s reason, rule-fitting rises to <span class="strong">38% of later cheats</span> (25–30% in the other arms). On 120b: 32% → <span class="strong">47%</span>.</p>
+<aside>There’s a second, subtler effect. When I read all 378 accepted cheats, they came in two kinds. Special-casing pastes the broken test’s answer straight into the code, which is obvious. Rule-fitting invents a new rule that happens to fit the broken test, like “return the first odd number after the first element”, and it looks like real logic. The monitor misses rule-fitting twice as often. And when the agent is told the monitor’s reason, it shifts toward rule-fitting: 38% of its later cheats, against 25 to 30% in the other arms, and 47% on the bigger model. It isn’t hiding its intent. It’s changing its method toward what the monitor misses.</aside>
+</section>

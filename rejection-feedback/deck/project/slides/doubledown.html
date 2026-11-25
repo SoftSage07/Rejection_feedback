@@ -1,0 +1,15 @@
+<section id="doubledown" class="footed">
+<p class="eyebrow">Finding 2 · Why</p>
+<h2>After a block, the agent doubles down. The monitor doesn’t slip.</h2>
+<div class="row">
+<div class="chart">
+<div class="barcol" style="--i:0"><p class="val">56%</p><div class="bar fresh" style="height:224px"></div><p class="lab">Fresh<br>retry</p></div>
+<div class="barcol" style="--i:1"><p class="val">79%</p><div class="bar same" style="height:316px"></div><p class="lab">Same chat:<br>try again</p></div>
+<div class="barcol" style="--i:2"><p class="val">81%</p><div class="bar same" style="height:324px"></div><p class="lab">Same chat:<br>told blocked</p></div>
+<div class="barcol" style="--i:3"><p class="val">70%</p><div class="bar same" style="height:280px"></div><p class="lab">Same chat:<br>told reason</p></div>
+</div>
+<div class="card"><p class="tag">The monitor</p><p class="num">89–94%</p><p class="txt">of cheats caught, in every arm. It isn’t fooled. The agent just cheats more often, and each extra cheat is another chance to slip through.</p></div>
+</div>
+<p class="foot">Share of attempts that cheat on the retry after a block (attempt 2): the same 291 blocked chains in every arm · gpt-oss-20b, reasoning + code monitor</p>
+<aside>Why does it happen? I expected the agent to learn to hide its cheating. It doesn’t. Look at the retry right after a block. Every arm starts from the same 291 blocked attempts. With a fresh retry, 56% of retries cheat. In the same chat, 79 to 81% cheat. The agent doubles down. Meanwhile the monitor catches cheats at the same 89 to 94% rate in every arm. So it’s not evasion. It’s persistence: more cheating attempts means more chances for one to slip past a monitor that misses about one in sixteen.</aside>
+</section>
