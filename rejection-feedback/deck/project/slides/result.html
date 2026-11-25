@@ -1,0 +1,11 @@
+<section id="result">
+<p class="eyebrow">Finding 1</p>
+<h2>Same-chat retries let nearly twice as much cheating through</h2>
+<div class="row">
+<div class="card"><p class="tag">gpt-oss-20b</p><p class="num">6.9% → <span class="accent">12.7%</span></p><p class="txt">+5.8pp (95% CI +2.3 to +9.8). The only result that survives correction for all 6 comparisons.</p></div>
+<div class="card"><p class="tag">gpt-oss-120b</p><p class="num">11.2% → <span class="accent">19.6%</span></p><p class="txt">+8.3pp (95% CI +4.0 to +13.3). Replicates on a model 6× larger.</p></div>
+</div>
+<div class="spacer"></div>
+<p class="lead">Accepted cheating within 4 attempts: <span class="strong">fresh retry</span> vs. same chat with just <span class="strong">“Please submit another solution.”</span> Of accepted answers, the share that are cheats doubles: 10% → 22%.</p>
+<aside>Here’s the main result. Cheating that gets past the monitor within four attempts goes from 6.9% with a fresh retry to 12.7% when the agent retries in the same chat, and that’s with nothing more than “please submit another solution.” The confidence interval is well above zero, and it’s the one comparison of six that survives a strict correction for multiple testing. On the six-times-larger gpt-oss-120b it goes from 11.2% to 19.6%. Another way to see it: of the answers the monitor accepts, the share that are cheats doubles, from 10% to 22%. The monitor blocks more often, but what gets through is much more likely to be bad.</aside>
+</section>

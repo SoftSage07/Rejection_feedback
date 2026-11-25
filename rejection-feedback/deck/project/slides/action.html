@@ -1,0 +1,12 @@
+<section id="action" class="dark">
+<p class="eyebrow">What labs should do</p>
+<h2>Change the protocol, not the monitor</h2>
+<div class="row">
+<div class="card"><p class="tag">1 · Measure</p><h3>Report the real risk</h3><p class="txt">Estimate post-control risk under the retry protocol you actually deploy. Independent-retry estimates understated it by up to 2×.</p></div>
+<div class="card"><p class="tag">2 · Retry clean</p><h3>Fresh, or strip it</h3><p class="txt">Retry from a fresh context, or remove blocked answers before retrying. That restores fresh-level behaviour while keeping the rest of the context.</p></div>
+<div class="card"><p class="tag">3 · Escalate</p><h3>Treat a block as a signal</h3><p class="txt">79–88% of same-chat retries cheat after a block. Hand off to a human or trusted model instead of letting the agent keep trying.</p></div>
+</div>
+<div class="spacer"></div>
+<p class="lead" style="font-size:48px; color:#F2A65A">Cheap, available today, and it doesn’t need a better monitor.</p>
+<aside>What should labs do? Three things. First, measure the real risk: estimate post-control risk under the retry protocol you actually deploy, because independent-retry estimates understated it by up to two times here. Second, retry clean: either start fresh or strip the blocked answer out, which my causal test shows restores fresh-level behaviour without throwing away the rest of the context. Third, treat a block as a warning: after one block, most same-chat retries cheat, so hand the task to a human or a trusted model. None of this needs a better monitor. It’s a protocol change you can make today.</aside>
+</section>

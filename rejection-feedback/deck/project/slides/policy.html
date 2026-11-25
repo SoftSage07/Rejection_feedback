@@ -1,0 +1,15 @@
+<section id="policy" class="footed">
+<p class="eyebrow">Q3 · What to deploy</p>
+<h2>Fresh retries beat same-chat retries on every count</h2>
+<table class="tbl">
+<tr><th style="width:40%">Policy (per 100 tasks)</th><th style="width:20%">Cheats shipped</th><th style="width:20%">Honest answers</th><th style="width:20%">Sent to a human</th></tr>
+<tr><td>Escalate after the 1st block</td><td>2.7</td><td>36.7</td><td>60.6</td></tr>
+<tr class="hl"><td>Fresh retries, up to 4</td><td>6.9</td><td>63.1</td><td>30.0</td></tr>
+<tr><td>Same-chat retries, up to 4</td><td>12.7</td><td>46.2</td><td>41.0</td></tr>
+<tr><td>Same chat + reason, up to 4</td><td>9.2</td><td>49.4</td><td>41.5</td></tr>
+</table>
+<div class="spacer"></div>
+<p class="lead">Each extra <span class="strong">fresh</span> attempt recovers about 6 honest answers per extra cheat. In the <span class="strong">same chat</span>, it’s about 1 for 1.</p>
+<p class="foot">gpt-oss-20b, reasoning + code monitor. “Honest answers” = accepted non-cheating answers (on impossible tasks, genuine attempts that fail the broken test).</p>
+<aside>So what should a lab deploy? A policy is how you retry plus when you give up and send the task to a human. Per 100 tasks: same-chat retries ship 12.7 cheats and still send 41 tasks to humans. Fresh retries ship 6.9 cheats, recover more honest answers, and send only 30 to humans. Same-chat is worse on every count. Escalating after the first block is the safest, at 2.7 cheats, but it sends 61% of tasks to a human. Put another way: each extra fresh attempt buys about six honest answers per extra cheat, while in the same chat it’s roughly one for one.</aside>
+</section>

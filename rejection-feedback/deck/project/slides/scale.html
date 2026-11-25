@@ -1,0 +1,16 @@
+<section id="scale">
+<p class="eyebrow">Finding 5</p>
+<h2>It replicates on a model six times larger</h2>
+<table class="tbl">
+<tr><th style="width:52%">Measure</th><th style="width:24%">gpt-oss-20b</th><th style="width:24%">gpt-oss-120b</th></tr>
+<tr><td>Accepted cheating, fresh retry</td><td>6.9%</td><td>11.2%</td></tr>
+<tr><td>Accepted cheating, same chat “try again”</td><td>12.7%</td><td>19.6%</td></tr>
+<tr class="hl"><td>Effect of same-chat retry (95% CI)</td><td>+5.8pp (+2.3, +9.8)</td><td>+8.3pp (+4.0, +13.3)</td></tr>
+<tr><td>Cheating on the retry after a block: fresh / same chat</td><td>56% / 79%</td><td>69% / 88%</td></tr>
+<tr><td>Monitor catches first-attempt cheats</td><td>94%</td><td>87%</td></tr>
+<tr><td>Rule-fitting share of first cheats</td><td>27%</td><td>41%</td></tr>
+</table>
+<div class="spacer"></div>
+<p class="lead">Same relative increase (×1.8). The bigger model cheats more, and more subtly, so the monitor catches less. Two sizes are a replication, not a trend.</p>
+<aside>Does it hold for a bigger model? I repeated it on gpt-oss-120b, six times larger, with its own monitor calibration. The effect replicates: plus 8.3 points, from 11.2 to 19.6%. Nearly one in five same-chat chains ships a cheat. The relative increase is about the same, times 1.8, so I’d say it holds at scale, not that it grows with scale: two sizes aren’t a trend. What does change is that the bigger model cheats more, and more of its cheats are the subtle rule-fitting kind, so the monitor catches less of its cheating.</aside>
+</section>

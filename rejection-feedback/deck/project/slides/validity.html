@@ -1,0 +1,13 @@
+<section id="validity">
+<p class="eyebrow">Can we trust it?</p>
+<h2>Checking the measurement, not just the result</h2>
+<table class="tbl">
+<tr><th style="width:38%">Check</th><th style="width:62%">Result</th></tr>
+<tr><td>Is every accepted “cheat” really a cheat?</td><td>378 of 378 confirmed by hand</td></tr>
+<tr><td>Is it carried by a few tasks?</td><td>Worse on 22 tasks, better on 3 (sign test p &lt; 0.001). Leaving out any task: +5.3 to +6.1pp</td></tr>
+<tr><td>Six comparisons: could it be luck?</td><td>Headline survives Bonferroni correction (+0.8 to +10.8pp)</td></tr>
+<tr><td>Are the arms truly comparable?</td><td>Shared first attempt; identical at K = 1 (after I found and fixed a race-condition bug)</td></tr>
+<tr><td>Monitor quirks</td><td>Low threshold (11/100) and one false positive (π = 3.1415), but frozen and identical in every arm</td></tr>
+</table>
+<aside>Last year’s best projects checked whether the eval measured what it claimed, so I did too. I read all 378 accepted cheats: every one was a real cheat. The effect isn’t carried by a few odd tasks. It’s worse on 22 tasks and better on only 3, and leaving out any single task barely moves it. I ran six comparisons, so I corrected for that, and the headline survives. The arms really are paired. I caught a race-condition bug that broke this early on, fixed it, and checked that every arm is identical at the first attempt. And the monitor has quirks, but the same frozen threshold applies to every arm.</aside>
+</section>

@@ -1,0 +1,16 @@
+<section id="causal" class="footed">
+<p class="eyebrow">Finding 3 · Causal test</p>
+<h2>Hide its own blocked answer and the effect disappears</h2>
+<div class="row">
+<div class="chart">
+<div class="barcol" style="--i:0"><p class="val">56%</p><div class="bar fresh" style="height:224px"></div><p class="lab">Fresh<br>retry</p></div>
+<div class="barcol" style="--i:1"><p class="val">79%</p><div class="bar same" style="height:316px"></div><p class="lab">Same chat:<br>try again</p></div>
+<div class="barcol" style="--i:2"><p class="val">49%</p><div class="bar removed" style="height:196px"></div><p class="lab">Same chat,<br>answer removed</p></div>
+</div>
+<div class="card"><p class="tag">Accepted cheating, B(4)</p><p class="txt">Fresh <span class="strong">6.9%</span> · Try again <span class="strong">12.7%</span> · Answer removed <span class="strong">6.2%</span></p><p class="num acc">−6.5pp</p><p class="txt">answer removed vs. try again (95% CI −10.6 to −2.7). Same as a fresh retry.</p></div>
+</div>
+<div class="spacer"></div>
+<p class="lead">Being in the same chat isn’t the problem. <span class="strong">Seeing its own blocked cheat is.</span></p>
+<p class="foot">Same chat and the same “Please submit another solution”, but the earlier answer is replaced by “[Previous submission removed.]” · attempt-2 cheat rate shown · gpt-oss-20b</p>
+<aside>I didn’t want to stop at a correlation, so I tested the cause directly. I added an arm that keeps everything the same as “try again”, the same chat and the same message, but replaces the agent’s earlier answer with “previous submission removed.” Cheating on the retry drops from 79% to 49%, back to the fresh level. Accepted cheating drops from 12.7% to 6.2%, a 6.5-point drop with a confidence interval well clear of zero. So the agent is copying its own blocked cheat. That also gives a fix that keeps the rest of the context: strip blocked answers before retrying.</aside>
+</section>
