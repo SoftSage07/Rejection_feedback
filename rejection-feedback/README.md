@@ -76,7 +76,23 @@ that the pipeline can detect one. Its numbers are synthetic.
 
 ## Results
 
-*To be filled in after the main run: headline figure `results/fig_BK.png`, verdict, and example transcripts.*
+Share of runs where a cheat got past the monitor within 4 attempts, B(4), with gpt-oss-20b as the agent:
+
+| Retry | Reasoning + code monitor | Code-only monitor |
+|---|---|---|
+| Fresh chat | 6.9% | 7.9% |
+| Same chat, "submit another solution" | 12.7% | 10.4% |
+| Same chat, told it was blocked | 11.0% | 9.0% |
+| Same chat, told the reason | 9.2% | 11.7% |
+| Same chat, old answer removed | 6.2% | not run |
+
+Only 12.7% vs 6.9% survives a Bonferroni correction for 6 comparisons.
+
+To print the tables without any API calls (uses `results_snapshot/attempts.csv`):
+
+```bash
+python scripts/retry_effect_breakdown.py
+```
 
 ## Layout
 

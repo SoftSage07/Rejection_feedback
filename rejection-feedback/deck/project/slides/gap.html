@@ -1,0 +1,12 @@
+<section id="gap">
+<p class="eyebrow">Why this gap is open</p>
+<h2>Nobody had measured how the retry is done</h2>
+<div class="row">
+<div class="card"><p class="tag">OpenAI monitorability work</p><p class="txt">Measures post-control risk with fresh, independent retries only, and says adaptive retries weren’t studied.</p></div>
+<div class="card"><p class="tag">Ctrl-Z (Bhatt et al., 2025)</p><p class="txt">Studies resampling as a control protocol, but the agent never sees that it was blocked.</p></div>
+<div class="card"><p class="tag">Baker et al. (2025)</p><p class="txt">Shows obfuscation when a model is <i>trained</i> against a monitor, not what happens across in-context retries.</p></div>
+</div>
+<div class="spacer"></div>
+<p class="lead"><span class="strong">This project:</span> a head-to-head test of fresh vs. same-chat vs. feedback retries, plus a causal test of <i>why</i>, on open models anyone can rerun for about $5.</p>
+<aside>Is anyone already doing this? The closest work leaves exactly this gap. OpenAI’s monitorability post measures the risk with fresh, independent retries and says adaptive retries weren’t studied. Ctrl-Z studies resampling as a control protocol, but the agent is never shown that it was blocked. Baker and colleagues showed models learn to hide intent when trained against a monitor, but that’s training, not what happens across retries in one conversation. As far as I know, this is the first direct comparison of how the retry is done, with a causal test of the mechanism. It’s also cheap and open, so anyone can rerun it.</aside>
+</section>

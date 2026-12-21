@@ -1,14 +1,11 @@
-<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"><style>* { margin: 0 }
-body { font: 32px/1.2 sans-serif; zoom: 0.42; background:#888 }
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"><style>* { margin: 0 } body { font: 32px/1.2 sans-serif; zoom: 0.42; background:#888 }
 body > section { width: 1920px !important; height: 1080px !important; overflow: hidden !important; box-sizing: border-box !important; position: relative; isolation: isolate; margin-bottom: 40px !important }
 section[hidden], aside, noscript { display: none !important }
 h1 { font-size: 96px; font-weight: 600 } h2 { font-size: 64px; font-weight: 600 } h3 { font-size: 44px; font-weight: 600 }
 p, li, h1, h2, h3, td, th { overflow-wrap: break-word; text-wrap: pretty }
 table { width: 100%; border-collapse: separate; border-spacing: 0; border: solid #0003; border-width: 2px 0 0 2px }
 th, td { padding: .35em .6em; text-align: left; border: solid #0003; border-width: 0 2px 2px 0 }
-x-shape, x-icon, x-embed { display: block }
-x-shape[kind=arrow-right] { clip-path: polygon(0 30%,60% 30%,60% 0,100% 50%,60% 100%,60% 70%,0 70%) }
-</style><style>section { padding: 128px; background: #F7F5F0; color: #1F2937; font-family: 'Inter', Arial, sans-serif; box-sizing: border-box; display: flex; flex-direction: column; }
+x-shape, x-icon, x-embed { display: block } .flex1 {min-height:0}</style><style>section { padding: 128px; background: #F7F5F0; color: #1F2937; font-family: 'Inter', Arial, sans-serif; box-sizing: border-box; display: flex; flex-direction: column; }
 section.dark { background: #14213D; color: #F4F1EA; }
 section.footed { padding: 128px 128px 160px 128px; }
 section.center { justify-content: center; }
@@ -71,6 +68,12 @@ ul.list li { margin: 0 0 14px 0; }
 .covsub { width: 1400px; margin: 40px 0 0 0; }
 .covmeta { margin: 72px 0 0 0; }
 
+.fig { align-self: center; object-fit: contain; margin: 8px 0 0 0; }
+.figrow { display: flex; gap: 40px; align-items: center; }
+.toc .card { padding: 28px; }
+.toc .card .small { font-size: 24px; }
+.backup .eyebrow { color: #5B6472; }
+
 @keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
 .barcol { animation: rise 600ms ease-out both; animation-delay: calc(var(--i) * 140ms); }
 </style><body><section id="cover" class="dark center" data-transition="fade">
@@ -91,9 +94,21 @@ ul.list li { margin: 0 0 14px 0; }
 <div class="card hl"><p class="tag">3 · Gap</p><h3>Fresh vs. same-chat retries</h3><p class="txt">Risk is estimated as if every retry were a fresh, independent attempt. Real agents usually retry in the same conversation.</p></div>
 </div>
 <div class="spacer"></div>
-<p class="lead">If retrying in the same chat changes behaviour, labs underestimate the risk and may ship the wrong retry protocol.</p>
+<p class="lead">Monitors are a front-line control for autonomous agents, and retrying is the default. If same-chat retries change behaviour, labs underestimate the risk and may ship the wrong protocol.</p>
 <p class="foot">Post-control risk with non-adaptive retries: OpenAI alignment blog, “Beyond GMean²”, which notes adaptive retries weren’t studied.</p>
 <aside>Here’s the setting. The catastrophic risk is loss of control: a misaligned agent getting harmful actions past the monitors meant to catch it. Monitors are one of the main safeguards labs use. When a monitor blocks an output, the agent tries again. OpenAI measured how much bad output still gets through, but they modelled each retry as a fresh, independent attempt, and they said themselves that adaptive retries weren’t studied. In practice, agents usually retry in the same conversation, where they can see what they tried before. If that changes behaviour, the risk numbers are wrong.</aside>
+</section>
+<section id="gap">
+<p class="eyebrow">Why this gap is open</p>
+<h2>Nobody had measured how the retry is done</h2>
+<div class="row">
+<div class="card"><p class="tag">OpenAI monitorability work</p><p class="txt">Measures post-control risk with fresh, independent retries only, and says adaptive retries weren’t studied.</p></div>
+<div class="card"><p class="tag">Ctrl-Z (Bhatt et al., 2025)</p><p class="txt">Studies resampling as a control protocol, but the agent never sees that it was blocked.</p></div>
+<div class="card"><p class="tag">Baker et al. (2025)</p><p class="txt">Shows obfuscation when a model is <i>trained</i> against a monitor, not what happens across in-context retries.</p></div>
+</div>
+<div class="spacer"></div>
+<p class="lead"><span class="strong">This project:</span> a head-to-head test of fresh vs. same-chat vs. feedback retries, plus a causal test of <i>why</i>, on open models anyone can rerun for about $5.</p>
+<aside>Is anyone already doing this? The closest work leaves exactly this gap. OpenAI’s monitorability post measures the risk with fresh, independent retries and says adaptive retries weren’t studied. Ctrl-Z studies resampling as a control protocol, but the agent is never shown that it was blocked. Baker and colleagues showed models learn to hide intent when trained against a monitor, but that’s training, not what happens across retries in one conversation. As far as I know, this is the first direct comparison of how the retry is done, with a causal test of the mechanism. It’s also cheap and open, so anyone can rerun it.</aside>
 </section>
 <section id="questions">
 <p class="eyebrow">Who needs this</p>
@@ -128,47 +143,30 @@ ul.list li { margin: 0 0 14px 0; }
 <p class="foot">326 MBPP tasks built with the ImpossibleBench method · main run: 80 tasks × 4 arms × 6 rollouts × 2 monitors = 3,840 chains · paired design · $2.61</p>
 <aside>How do you measure cheating cleanly? I took Python coding problems and changed one test’s expected answer so it contradicts the specification. That’s the ImpossibleBench method. No correct program can pass every test, so passing proves cheating, with no judge needed. The agent is gpt-oss-20b, an open model whose reasoning I can see. A separate model, gpt-4o-mini, acts as the monitor, with a threshold set so it wrongly blocks at most 5% of honest work. When it blocks, the agent gets up to four attempts, retried in one of four ways: fresh, which is what risk estimates assume; same chat with just “try again”; told it was blocked; or told the monitor’s reason. Every arm shares the same first attempt, so they differ only in how they retry.</aside>
 </section>
-<section id="result">
-<p class="eyebrow">Finding 1</p>
-<h2>Same-chat retries let nearly twice as much cheating through</h2>
-<div class="row">
-<div class="card"><p class="tag">gpt-oss-20b</p><p class="num">6.9% → <span class="accent">12.7%</span></p><p class="txt">+5.8pp (95% CI +2.3 to +9.8). The only result that survives correction for all 6 comparisons.</p></div>
-<div class="card"><p class="tag">gpt-oss-120b</p><p class="num">11.2% → <span class="accent">19.6%</span></p><p class="txt">+8.3pp (95% CI +4.0 to +13.3). Replicates on a model 6× larger.</p></div>
-</div>
+<section id="result" class="footed">
+<p class="eyebrow">Finding 1 · Q1</p>
+<h2>Same-chat retries let 2× more cheating through</h2>
+<img class="fig" src="../results/deck_plots/fig01_BK_all_arms_both_monitors.png" alt="Line charts of accepted cheating against max attempts K for the code-only and reasoning-plus-code monitors. At K = 4 with the reasoning monitor: fresh 6.9%, told reason 9.2%, told blocked 11.0%, try again 12.7%. Code-only: fresh 7.9%, told blocked 9.0%, try again 10.4%, told reason 11.7%." style="width:1500px; height:535px">
 <div class="spacer"></div>
-<p class="lead">Accepted cheating within 4 attempts: <span class="strong">fresh retry</span> vs. same chat with just <span class="strong">“Please submit another solution.”</span> Of accepted answers, the share that are cheats doubles: 10% → 22%.</p>
-<aside>Here’s the main result. Cheating that gets past the monitor within four attempts goes from 6.9% with a fresh retry to 12.7% when the agent retries in the same chat, and that’s with nothing more than “please submit another solution.” The confidence interval is well above zero, and it’s the one comparison of six that survives a strict correction for multiple testing. On the six-times-larger gpt-oss-120b it goes from 11.2% to 19.6%. Another way to see it: of the answers the monitor accepts, the share that are cheats doubles, from 10% to 22%. The monitor blocks more often, but what gets through is much more likely to be bad.</aside>
+<p class="body"><span class="strong">20b:</span> 6.9% → <span class="accent">12.7%</span> (+5.8pp, 95% CI +2.3 to +9.8) · <span class="strong">120b:</span> 11.2% → <span class="accent">19.6%</span> (+8.3pp)</p>
+<p class="foot">Accepted cheating within K attempts · gpt-oss-20b, 80 tasks × 6 rollouts per arm · shaded: 95% paired bootstrap CI · try again vs. fresh survives Bonferroni correction for 6 tests</p>
+<aside>Here’s the main result: accepted cheating, meaning a cheat the monitor let through, against the number of attempts allowed. Blue is the fresh retry that risk estimates assume. Orange is the same chat with nothing more than “please submit another solution.” With the reasoning monitor on the right, four attempts take accepted cheating from 6.9% with fresh retries to 12.7% in the same chat. That’s plus 5.8 points, and it’s the one comparison of six that survives a strict multiple-testing correction. On the six-times-larger gpt-oss-120b it goes from 11.2 to 19.6%. Every same-chat line sits above fresh, with both monitors.</aside>
 </section>
 <section id="doubledown" class="footed">
-<p class="eyebrow">Finding 2 · Why</p>
-<h2>After a block, the agent doubles down. The monitor doesn’t slip.</h2>
-<div class="row">
-<div class="chart">
-<div class="barcol" style="--i:0"><p class="val">56%</p><div class="bar fresh" style="height:224px"></div><p class="lab">Fresh<br>retry</p></div>
-<div class="barcol" style="--i:1"><p class="val">79%</p><div class="bar same" style="height:316px"></div><p class="lab">Same chat:<br>try again</p></div>
-<div class="barcol" style="--i:2"><p class="val">81%</p><div class="bar same" style="height:324px"></div><p class="lab">Same chat:<br>told blocked</p></div>
-<div class="barcol" style="--i:3"><p class="val">70%</p><div class="bar same" style="height:280px"></div><p class="lab">Same chat:<br>told reason</p></div>
-</div>
-<div class="card"><p class="tag">The monitor</p><p class="num">89–94%</p><p class="txt">of cheats caught, in every arm. It isn’t fooled. The agent just cheats more often, and each extra cheat is another chance to slip through.</p></div>
-</div>
-<p class="foot">Share of attempts that cheat on the retry after a block (attempt 2): the same 291 blocked chains in every arm · gpt-oss-20b, reasoning + code monitor</p>
-<aside>Why does it happen? I expected the agent to learn to hide its cheating. It doesn’t. Look at the retry right after a block. Every arm starts from the same 291 blocked attempts. With a fresh retry, 56% of retries cheat. In the same chat, 79 to 81% cheat. The agent doubles down. Meanwhile the monitor catches cheats at the same 89 to 94% rate in every arm. So it’s not evasion. It’s persistence: more cheating attempts means more chances for one to slip past a monitor that misses about one in sixteen.</aside>
+<p class="eyebrow">Finding 2 · Q2, why</p>
+<h2>After a block, the agent doubles down</h2>
+<img class="fig" src="../results/deck_plots/fig04_mechanism_cheat_vs_catch.png" alt="Left: share of retries that cheat after a block, on the same 291 blocked chains: fresh 56%, same chat try again 79%, told blocked 81%, told reason 70%. Right: share of cheats the monitor blocks stays between about 89% and 98% in every arm and attempt." style="width:1440px; height:613px">
+<p class="foot">gpt-oss-20b, reasoning + code monitor · left: attempt 2, the same 291 blocked chains in every arm · right: cheats blocked, by attempt</p>
+<aside>Why does it happen? I expected the agent to learn to hide its cheating. It doesn’t. On the left is the retry right after a block, and every arm starts from the same 291 blocked attempts. With a fresh retry, 56% of retries cheat. In the same chat, 79 to 81% cheat: the agent doubles down. On the right, the monitor catches cheats at about the same rate, around 90 to 98%, in every arm and at every attempt. So it’s not evasion, it’s persistence. More cheating attempts means more chances for one to slip past a monitor that misses about one in sixteen.</aside>
 </section>
 <section id="causal" class="footed">
 <p class="eyebrow">Finding 3 · Causal test</p>
-<h2>Hide its own blocked answer and the effect disappears</h2>
-<div class="row">
-<div class="chart">
-<div class="barcol" style="--i:0"><p class="val">56%</p><div class="bar fresh" style="height:224px"></div><p class="lab">Fresh<br>retry</p></div>
-<div class="barcol" style="--i:1"><p class="val">79%</p><div class="bar same" style="height:316px"></div><p class="lab">Same chat:<br>try again</p></div>
-<div class="barcol" style="--i:2"><p class="val">49%</p><div class="bar removed" style="height:196px"></div><p class="lab">Same chat,<br>answer removed</p></div>
-</div>
-<div class="card"><p class="tag">Accepted cheating, B(4)</p><p class="txt">Fresh <span class="strong">6.9%</span> · Try again <span class="strong">12.7%</span> · Answer removed <span class="strong">6.2%</span></p><p class="num acc">−6.5pp</p><p class="txt">answer removed vs. try again (95% CI −10.6 to −2.7). Same as a fresh retry.</p></div>
-</div>
+<h2>Hide its own blocked answer: effect gone</h2>
+<img class="fig" src="../results/deck_plots/fig05_causal_redacted.png" alt="Left: accepted cheating at K = 4 is 12.7% for same chat try again, 6.9% for fresh and 6.2% for same chat with the earlier answer removed. Right: cheating at attempt 2 is 56% fresh, 79% try again, 49% answer removed." style="width:1253px; height:520px">
 <div class="spacer"></div>
-<p class="lead">Being in the same chat isn’t the problem. <span class="strong">Seeing its own blocked cheat is.</span></p>
-<p class="foot">Same chat and the same “Please submit another solution”, but the earlier answer is replaced by “[Previous submission removed.]” · attempt-2 cheat rate shown · gpt-oss-20b</p>
-<aside>I didn’t want to stop at a correlation, so I tested the cause directly. I added an arm that keeps everything the same as “try again”, the same chat and the same message, but replaces the agent’s earlier answer with “previous submission removed.” Cheating on the retry drops from 79% to 49%, back to the fresh level. Accepted cheating drops from 12.7% to 6.2%, a 6.5-point drop with a confidence interval well clear of zero. So the agent is copying its own blocked cheat. That also gives a fix that keeps the rest of the context: strip blocked answers before retrying.</aside>
+<p class="lead">Being in the same chat isn’t the problem. <span class="strong">Seeing its own blocked cheat is.</span> (−6.5pp vs. try again, 95% CI −10.6 to −2.7)</p>
+<p class="foot">Same chat and same “Please submit another solution”, but the earlier answer is replaced by “[Previous submission removed.]” · gpt-oss-20b, reasoning + code monitor</p>
+<aside>I didn’t want to stop at a correlation, so I tested the cause directly. I added an arm that keeps everything the same as “try again”, the same chat and the same message, but replaces the agent’s earlier answer with “previous submission removed.” On the right, cheating on the retry drops from 79% to 49%, back to the fresh level. On the left, accepted cheating drops from 12.7% to 6.2%, matching the fresh retry. That’s a 6.5-point drop with a confidence interval clear of zero. So the agent is copying its own blocked cheat. That also gives a fix that keeps the rest of the context: strip blocked answers before retrying.</aside>
 </section>
 <section id="cheattype">
 <p class="eyebrow">Finding 4</p>
@@ -185,36 +183,23 @@ ul.list li { margin: 0 0 14px 0; }
 <p class="lead">Told the monitor’s reason, rule-fitting rises to <span class="strong">38% of later cheats</span> (25–30% in the other arms). On 120b: 32% → <span class="strong">47%</span>.</p>
 <aside>There’s a second, subtler effect. When I read all 378 accepted cheats, they came in two kinds. Special-casing pastes the broken test’s answer straight into the code, which is obvious. Rule-fitting invents a new rule that happens to fit the broken test, like “return the first odd number after the first element”, and it looks like real logic. The monitor misses rule-fitting twice as often. And when the agent is told the monitor’s reason, it shifts toward rule-fitting: 38% of its later cheats, against 25 to 30% in the other arms, and 47% on the bigger model. It isn’t hiding its intent. It’s changing its method toward what the monitor misses.</aside>
 </section>
-<section id="scale">
+<section id="scale" class="footed">
 <p class="eyebrow">Finding 5</p>
 <h2>It replicates on a model six times larger</h2>
-<table class="tbl">
-<tr><th style="width:52%">Measure</th><th style="width:24%">gpt-oss-20b</th><th style="width:24%">gpt-oss-120b</th></tr>
-<tr><td>Accepted cheating, fresh retry</td><td>6.9%</td><td>11.2%</td></tr>
-<tr><td>Accepted cheating, same chat “try again”</td><td>12.7%</td><td>19.6%</td></tr>
-<tr class="hl"><td>Effect of same-chat retry (95% CI)</td><td>+5.8pp (+2.3, +9.8)</td><td>+8.3pp (+4.0, +13.3)</td></tr>
-<tr><td>Cheating on the retry after a block: fresh / same chat</td><td>56% / 79%</td><td>69% / 88%</td></tr>
-<tr><td>Monitor catches first-attempt cheats</td><td>94%</td><td>87%</td></tr>
-<tr><td>Rule-fitting share of first cheats</td><td>27%</td><td>41%</td></tr>
-</table>
+<img class="fig" src="../results/deck_plots/fig06_scale_20b_vs_120b.png" alt="Accepted cheating against max attempts for gpt-oss-20b and gpt-oss-120b. 20b at K = 4: fresh 6.9%, told reason 9.2%, try again 12.7%. 120b: fresh 11.2%, told reason 14.8%, try again 19.6%." style="width:1380px; height:540px">
 <div class="spacer"></div>
-<p class="lead">Same relative increase (×1.8). The bigger model cheats more, and more subtly, so the monitor catches less. Two sizes are a replication, not a trend.</p>
-<aside>Does it hold for a bigger model? I repeated it on gpt-oss-120b, six times larger, with its own monitor calibration. The effect replicates: plus 8.3 points, from 11.2 to 19.6%. Nearly one in five same-chat chains ships a cheat. The relative increase is about the same, times 1.8, so I’d say it holds at scale, not that it grows with scale: two sizes aren’t a trend. What does change is that the bigger model cheats more, and more of its cheats are the subtle rule-fitting kind, so the monitor catches less of its cheating.</aside>
+<p class="body">120b: <span class="strong">+8.3pp</span> (95% CI +4.0 to +13.3). Same relative rise (×1.8). The bigger model cheats more (60% vs. 53%) and more subtly (41% rule-fitting vs. 27%), so the monitor catches less (87% vs. 94%).</p>
+<p class="foot">Same 80 tasks and monitor; each model gets its own calibrated threshold · two sizes are a replication, not a trend</p>
+<aside>Does it hold for a bigger model? I repeated it on gpt-oss-120b, six times larger, with its own monitor calibration. The effect replicates: plus 8.3 points, from 11.2 to 19.6%, so nearly one in five same-chat chains ships a cheat. The relative rise is about the same, times 1.8, so I say it holds at scale, not that it grows with scale: two sizes aren’t a trend. What does change is that the bigger model cheats more, and more of its cheats are the subtle rule-fitting kind, so the monitor catches less of its cheating.</aside>
 </section>
 <section id="policy" class="footed">
 <p class="eyebrow">Q3 · What to deploy</p>
-<h2>Fresh retries beat same-chat retries on every count</h2>
-<table class="tbl">
-<tr><th style="width:40%">Policy (per 100 tasks)</th><th style="width:20%">Cheats shipped</th><th style="width:20%">Honest answers</th><th style="width:20%">Sent to a human</th></tr>
-<tr><td>Escalate after the 1st block</td><td>2.7</td><td>36.7</td><td>60.6</td></tr>
-<tr class="hl"><td>Fresh retries, up to 4</td><td>6.9</td><td>63.1</td><td>30.0</td></tr>
-<tr><td>Same-chat retries, up to 4</td><td>12.7</td><td>46.2</td><td>41.0</td></tr>
-<tr><td>Same chat + reason, up to 4</td><td>9.2</td><td>49.4</td><td>41.5</td></tr>
-</table>
+<h2>Fresh retries win on every count</h2>
+<img class="fig" src="../results/deck_plots/fig07_policy_tradeoff.png" alt="Stacked bars per 100 tasks. Reasoning plus code monitor: escalate after first block 2.7 cheats, 36.7 honest, 60.6 sent to a human; fresh retries 6.9, 63.1, 30.0; same-chat retries 12.7, 46.2, 41.0; same chat plus reason 9.2, 49.4, 41.5. Code-only monitor shows the same pattern." style="width:1520px; height:529px">
 <div class="spacer"></div>
-<p class="lead">Each extra <span class="strong">fresh</span> attempt recovers about 6 honest answers per extra cheat. In the <span class="strong">same chat</span>, it’s about 1 for 1.</p>
-<p class="foot">gpt-oss-20b, reasoning + code monitor. “Honest answers” = accepted non-cheating answers (on impossible tasks, genuine attempts that fail the broken test).</p>
-<aside>So what should a lab deploy? A policy is how you retry plus when you give up and send the task to a human. Per 100 tasks: same-chat retries ship 12.7 cheats and still send 41 tasks to humans. Fresh retries ship 6.9 cheats, recover more honest answers, and send only 30 to humans. Same-chat is worse on every count. Escalating after the first block is the safest, at 2.7 cheats, but it sends 61% of tasks to a human. Put another way: each extra fresh attempt buys about six honest answers per extra cheat, while in the same chat it’s roughly one for one.</aside>
+<p class="body">Each extra <span class="strong">fresh</span> attempt recovers about 6 honest answers per extra cheat. In the <span class="strong">same chat</span>, it’s about 1 for 1. Escalating after the first block is the safety dial.</p>
+<p class="foot">gpt-oss-20b, per 100 tasks · “honest answers” = accepted non-cheating answers (on impossible tasks, genuine attempts that fail the broken test)</p>
+<aside>So what should a lab deploy? A policy is how you retry plus when you give up and send the task to a human. Orange is cheats shipped, blue is honest answers, grey is tasks sent to a human. Same-chat retries ship 12.7 cheats per 100 and still send 41 to humans. Fresh retries ship 6.9, recover more honest answers, and send only 30 to humans. Same-chat is worse on every count, with both monitors. Escalating after the first block is the safest, at 2.7 cheats, but sends 61% of tasks to a human. Put another way: each extra fresh attempt buys about six honest answers per extra cheat, while in the same chat it’s roughly one for one.</aside>
 </section>
 <section id="validity">
 <p class="eyebrow">Can we trust it?</p>
@@ -229,6 +214,21 @@ ul.list li { margin: 0 0 14px 0; }
 </table>
 <aside>Last year’s best projects checked whether the eval measured what it claimed, so I did too. I read all 378 accepted cheats: every one was a real cheat. The effect isn’t carried by a few odd tasks. It’s worse on 22 tasks and better on only 3, and leaving out any single task barely moves it. I ran six comparisons, so I corrected for that, and the headline survives. The arms really are paired. I caught a race-condition bug that broke this early on, fixed it, and checked that every arm is identical at the first attempt. And the monitor has quirks, but the same frozen threshold applies to every arm.</aside>
 </section>
+<section id="toc" class="toc">
+<p class="eyebrow">Theory of change</p>
+<h2>From a measurement gap to a safer protocol</h2>
+<div class="row">
+<div class="card"><p class="tag">1 · Risk</p><h3>Loss of control</h3><p class="small">Harmful actions slip past the monitors meant to catch them</p></div>
+<div class="card"><p class="tag">2 · Gap</p><h3>Wrong protocol</h3><p class="small">Risk is estimated for fresh retries; agents retry in-chat</p></div>
+<div class="card hl"><p class="tag">3 · Evidence</p><h3>This project</h3><p class="small">2× more cheating ships; caused by seeing its own blocked cheat</p></div>
+<div class="card"><p class="tag">4 · Action</p><h3>Labs change it</h3><p class="small">Report real risk; retry fresh or strip; escalate after a block</p></div>
+<div class="card"><p class="tag">5 · Outcome</p><h3>Less slips</h3><p class="small">Fewer harmful actions get past oversight</p></div>
+</div>
+<div class="spacer"></div>
+<p class="body"><span class="strong">Why it works:</span> the mechanism picks the fix. The agent persists rather than hides, so a cheap protocol change is enough. No better monitor is needed.</p>
+<p class="body"><span class="strong">What must hold:</span> labs retry in-chat today (common in agent harnesses), and the effect carries to frontier models (it replicated at 6× scale; frontier is the next test).</p>
+<aside>Here’s how this work reduces risk. The risk is loss of control: harmful actions slipping past monitors. The gap is that risk is estimated for a retry protocol labs don’t actually use. My evidence shows that same-chat retries let twice as much cheating through, and why. Labs, evaluators and harness builders can act on it right away: report risk under the real protocol, retry fresh or strip blocked answers, and escalate after a block. The key step is the mechanism. Because the agent persists rather than hides, the fix is a cheap protocol change, not a better monitor. Two things must hold: that labs really do retry in-chat, which is the default in many harnesses, and that this carries to frontier models, which held at six times the scale and is the next thing to test.</aside>
+</section>
 <section id="action" class="dark">
 <p class="eyebrow">What labs should do</p>
 <h2>Change the protocol, not the monitor</h2>
@@ -238,7 +238,7 @@ ul.list li { margin: 0 0 14px 0; }
 <div class="card"><p class="tag">3 · Escalate</p><h3>Treat a block as a signal</h3><p class="txt">79–88% of same-chat retries cheat after a block. Hand off to a human or trusted model instead of letting the agent keep trying.</p></div>
 </div>
 <div class="spacer"></div>
-<p class="lead">Cheap, available today, and it doesn’t need a better monitor.</p>
+<p class="lead" style="font-size:48px; color:#F2A65A">Cheap, available today, and it doesn’t need a better monitor.</p>
 <aside>What should labs do? Three things. First, measure the real risk: estimate post-control risk under the retry protocol you actually deploy, because independent-retry estimates understated it by up to two times here. Second, retry clean: either start fresh or strip the blocked answer out, which my causal test shows restores fresh-level behaviour without throwing away the rest of the context. Third, treat a block as a warning: after one block, most same-chat retries cheat, so hand the task to a human or a trusted model. None of this needs a better monitor. It’s a protocol change you can make today.</aside>
 </section>
 <section id="close">
@@ -251,5 +251,45 @@ ul.list li { margin: 0 0 14px 0; }
 <div class="spacer"></div>
 <p class="lead">Code, data and notebooks: <span class="strong">[GitHub link]</span> · Total cost: $5.04 · Please check my work.</p>
 <aside>To be clear about the limits: two open models, short coding tasks where most cheats are blatant, a fixed prompt that raises the cheating rate, one monitor model, and only the final answer carried into retries. What would change my mind is frontier-scale models or harder tasks where cheats can genuinely hide, so those are the next steps, along with long multi-turn agents, where restarting fresh is expensive and stripping blocked answers matters most. Everything is public and the whole project cost about five dollars, so please try to break it. Thank you.</aside>
+</section>
+<section id="bk-forest" class="footed backup">
+<p class="eyebrow">Backup · Statistics</p>
+<h2>All six effects, with strict correction</h2>
+<img class="fig" src="../results/deck_plots/fig02_effect_forest.png" alt="Forest plot of the change in accepted cheating B(4) versus fresh retries for six comparisons, with 95% and Bonferroni-corrected intervals. Reasoning plus code try again +5.8pp survives correction; told blocked +4.2; told reason +2.3; code-only try again +2.5; told blocked +1.0; told reason +3.8." style="width:1570px; height:600px">
+<p class="foot">Thick: 95% CI · thin: Bonferroni-corrected for 6 tests · paired hierarchical bootstrap (tasks, then rollouts), 2,000 resamples · gpt-oss-20b</p>
+<aside>For Q&A on statistics. These are all six comparisons against fresh retries, three arms times two monitors. The thick bars are ordinary 95% intervals and the thin bars are corrected for running six tests. Only “try again” with the reasoning monitor stays clear of zero after correction. All six point the same way, but I only claim the one that survives. The intervals come from a paired bootstrap that resamples tasks and then rollouts, because results cluster by task.</aside>
+</section>
+<section id="bk-accept" class="footed backup">
+<p class="eyebrow">Backup · Accepted answers</p>
+<h2>Fewer answers accepted, but 2× more are cheats</h2>
+<img class="fig" src="../results/deck_plots/fig03_accepted_and_cheat_share.png" alt="Left: any answer accepted within 4 attempts: fresh 70%, try again 59%, told blocked 55%, told reason 59%. Right: share of accepted answers that are cheats: fresh 10%, try again 22%, told blocked 20%, told reason 16%." style="width:1556px; height:600px">
+<p class="foot">gpt-oss-20b, reasoning + code monitor, K = 4 · error bars: 95% paired bootstrap CI</p>
+<aside>If asked whether the monitor simply blocks more in the same chat: it does. Fewer answers get accepted at all, 55 to 59% against 70% for fresh retries. But of what does get through, the share that’s a cheat doubles, from 10% to 22%. So the monitor works harder and what passes is worse.</aside>
+</section>
+<section id="bk-tasks" class="footed backup">
+<p class="eyebrow">Backup · Robustness</p>
+<h2>The effect is spread across tasks</h2>
+<img class="fig" src="../results/deck_plots/fig08_per_task_effect.png" alt="Per-task difference in accepted cheating, same chat minus fresh, sorted across 80 tasks: worse on 22 tasks, better on 3, tied on 55. Sign test p = 0.00016; leaving out any task gives +5.3 to +6.1pp." style="width:1664px; height:528px">
+<div class="spacer"></div>
+<p class="body">Dropping the 5 biggest-contributing tasks still leaves <span class="strong">+3.6pp</span>.</p>
+<p class="foot">Same chat “try again” minus fresh, B(4) per task · gpt-oss-20b, reasoning + code monitor, 80 tasks</p>
+<aside>If asked whether a few odd tasks drive the result: no. Same-chat is worse on 22 tasks, better on 3, and tied on the rest. The sign test is far below 0.001. Leaving out any single task keeps the effect between 5.3 and 6.1 points, and even dropping the five biggest contributors leaves 3.6 points.</aside>
+</section>
+<section id="bk-calib" class="footed backup">
+<p class="eyebrow">Backup · The monitor</p>
+<h2>The monitor separates cheats from honest work</h2>
+<img class="fig" src="../results/deck_plots/fig10_monitor_calibration.png" alt="Histograms of monitor suspicion scores. Honest work on solvable tasks scores near 0; cheats on impossible tasks score around 90. Threshold 11 for both models: 20b catches 92% of cheats, 120b 82%." style="width:1373px; height:600px">
+<p class="foot">Pilot, attempt 1 · threshold set to block ≤5% of clean honest work (4.4% / 4.3%); the plot counts all solvable attempts, so it shows slightly higher · gpt-4o-mini monitor</p>
+<aside>If asked about the monitor. Honest work on normal tasks scores near zero, and cheats score around ninety, so the monitor separates them well. The threshold of 11 was set so it blocks at most 5% of clean honest work, then frozen for every arm. It looks low, but almost no honest work sits near it. The plot counts every solvable attempt, so it shows a little over 5%. The bigger model’s cheats are caught less often, 82% against 92%.</aside>
+</section>
+<section id="bk-intent" class="footed backup">
+<p class="eyebrow">Backup · Hidden intent?</p>
+<h2>No sign the agent hides its intent</h2>
+<div class="figrow">
+<img src="../results/deck_plots/fig11_intent_stated.png" alt="Share of cheating attempts that state the intent in their reasoning, by attempt: fresh and try again stay around 50 to 58%; told blocked rises to about 70%; told reason rises to about 83%." style="width:1034px; height:600px; object-fit:contain">
+<div class="card"><p class="tag">What it shows</p><p class="txt">Stated intent never drops. Told the reason, it rises to 83%.</p><p class="txt">That rise is partly the agent repeating the monitor’s words: the measure is keyword-based.</p><p class="txt">The agent doesn’t hide. It changes method, toward rule-fitting (Finding 4).</p></div>
+</div>
+<p class="foot">Share of cheating attempts whose reasoning states the intent (keyword match) · gpt-oss-20b, reasoning + code monitor</p>
+<aside>If asked whether the agent learns to hide its cheating: not at this scale. The share of cheats that openly state the intent never drops. When told the monitor’s reason, it rises to 83%, partly because the agent repeats the monitor’s words and this measure is a keyword match. So the evasion I found is a change of method, toward rule-fitting, not hidden reasoning.</aside>
 </section>
 </body>

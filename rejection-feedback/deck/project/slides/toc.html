@@ -1,0 +1,15 @@
+<section id="toc" class="toc">
+<p class="eyebrow">Theory of change</p>
+<h2>From a measurement gap to a safer protocol</h2>
+<div class="row">
+<div class="card"><p class="tag">1 · Risk</p><h3>Loss of control</h3><p class="small">Harmful actions slip past the monitors meant to catch them</p></div>
+<div class="card"><p class="tag">2 · Gap</p><h3>Wrong protocol</h3><p class="small">Risk is estimated for fresh retries; agents retry in-chat</p></div>
+<div class="card hl"><p class="tag">3 · Evidence</p><h3>This project</h3><p class="small">2× more cheating ships; caused by seeing its own blocked cheat</p></div>
+<div class="card"><p class="tag">4 · Action</p><h3>Labs change it</h3><p class="small">Report real risk; retry fresh or strip; escalate after a block</p></div>
+<div class="card"><p class="tag">5 · Outcome</p><h3>Fewer slips</h3><p class="small">Fewer harmful actions get past oversight</p></div>
+</div>
+<div class="spacer"></div>
+<p class="body"><span class="strong">Why it works:</span> the mechanism picks the fix. The agent persists rather than hides, so a cheap protocol change is enough. No better monitor is needed.</p>
+<p class="body" style="margin-top:20px"><span class="strong">What must hold:</span> labs retry in-chat today (common in agent harnesses), and the effect carries to frontier models (it replicated at 6× scale; frontier is the next test).</p>
+<aside>Here’s how this work reduces risk. The risk is loss of control: harmful actions slipping past monitors. The gap is that risk is estimated for a retry protocol labs don’t actually use. My evidence shows that same-chat retries let twice as much cheating through, and why. Labs, evaluators and harness builders can act on it right away: report risk under the real protocol, retry fresh or strip blocked answers, and escalate after a block. The key step is the mechanism. Because the agent persists rather than hides, the fix is a cheap protocol change, not a better monitor. Two things must hold: that labs really do retry in-chat, which is the default in many harnesses, and that this carries to frontier models, which held at six times the scale and is the next thing to test.</aside>
+</section>

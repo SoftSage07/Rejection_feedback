@@ -61,5 +61,11 @@ ul.list li { margin: 0 0 14px 0; }
 .covsub { width: 1400px; margin: 40px 0 0 0; }
 .covmeta { margin: 72px 0 0 0; }
 
+.fig { align-self: center; object-fit: contain; margin: 8px 0 0 0; }
+.figrow { display: flex; gap: 40px; align-items: center; }
+.toc .card { padding: 28px; }
+.toc .card .small { font-size: 24px; }
+.backup .eyebrow { color: #5B6472; }
+
 @keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
 .barcol { animation: rise 600ms ease-out both; animation-delay: calc(var(--i) * 140ms); }

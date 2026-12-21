@@ -1,0 +1,15 @@
+run,arm,B4_%,A4_%,tokens_per_run
+"20b, reasoning + code",fresh,6.9,70.0,7576.3
+"20b, reasoning + code",null,12.7,59.0,5195.8
+"20b, reasoning + code",rejected_reason,9.2,58.5,7725.6
+"20b, reasoning + code",rejected,11.0,55.0,6244.4
+"20b, code only",null,10.4,59.8,4946.7
+"20b, code only",rejected_reason,11.7,69.4,6968.4
+"20b, code only",fresh,7.9,75.0,6557.1
+"20b, code only",rejected,9.0,57.5,5710.8
+"20b, answer removed",fresh,6.9,70.0,7576.3
+"20b, answer removed",null,12.7,59.0,5195.8
+"20b, answer removed",null_redacted,6.2,70.8,6259.1
+"120b, reasoning + code",null,19.6,62.7,4149.5
+"120b, reasoning + code",fresh,11.2,69.8,4849.4
+"120b, reasoning + code",rejected_reason,14.8,68.1,5616.1

@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+.ipynb_checkpoints/
+# API cache can be large; commit the summarised results instead
+results/llm_cache.jsonl

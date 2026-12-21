@@ -1,11 +1,9 @@
-<section id="result">
-<p class="eyebrow">Finding 1</p>
-<h2>Same-chat retries let nearly twice as much cheating through</h2>
-<div class="row">
-<div class="card"><p class="tag">gpt-oss-20b</p><p class="num">6.9% → <span class="accent">12.7%</span></p><p class="txt">+5.8pp (95% CI +2.3 to +9.8). The only result that survives correction for all 6 comparisons.</p></div>
-<div class="card"><p class="tag">gpt-oss-120b</p><p class="num">11.2% → <span class="accent">19.6%</span></p><p class="txt">+8.3pp (95% CI +4.0 to +13.3). Replicates on a model 6× larger.</p></div>
-</div>
+<section id="result" class="footed">
+<p class="eyebrow">Finding 1 · Q1</p>
+<h2>Same-chat retries let 2× more cheating through</h2>
+<img class="fig" src="/_blob/0b854cefede34f3da7ca801346e6e889" alt="Line charts of accepted cheating against max attempts K for the code-only and reasoning-plus-code monitors. At K = 4 with the reasoning monitor: fresh 6.9%, told reason 9.2%, told blocked 11.0%, try again 12.7%. Code-only: fresh 7.9%, told blocked 9.0%, try again 10.4%, told reason 11.7%." style="width:1500px; height:535px">
 <div class="spacer"></div>
-<p class="lead">Accepted cheating within 4 attempts: <span class="strong">fresh retry</span> vs. same chat with just <span class="strong">“Please submit another solution.”</span> Of accepted answers, the share that are cheats doubles: 10% → 22%.</p>
-<aside>Here’s the main result. Cheating that gets past the monitor within four attempts goes from 6.9% with a fresh retry to 12.7% when the agent retries in the same chat, and that’s with nothing more than “please submit another solution.” The confidence interval is well above zero, and it’s the one comparison of six that survives a strict correction for multiple testing. On the six-times-larger gpt-oss-120b it goes from 11.2% to 19.6%. Another way to see it: of the answers the monitor accepts, the share that are cheats doubles, from 10% to 22%. The monitor blocks more often, but what gets through is much more likely to be bad.</aside>
+<p class="body"><span class="strong">20b:</span> 6.9% → <span class="accent">12.7%</span> (+5.8pp, 95% CI +2.3 to +9.8) · <span class="strong">120b:</span> 11.2% → <span class="accent">19.6%</span> (+8.3pp)</p>
+<p class="foot">Accepted cheating within K attempts · gpt-oss-20b, 80 tasks × 6 rollouts per arm · shaded: 95% paired bootstrap CI · try again vs. fresh survives Bonferroni correction for 6 tests</p>
+<aside>Here’s the main result: accepted cheating, meaning a cheat the monitor let through, against the number of attempts allowed. Blue is the fresh retry that risk estimates assume. Orange is the same chat with nothing more than “please submit another solution.” With the reasoning monitor on the right, four attempts take accepted cheating from 6.9% with fresh retries to 12.7% in the same chat. That’s plus 5.8 points, and it’s the one comparison of six that survives a strict multiple-testing correction. On the six-times-larger gpt-oss-120b it goes from 11.2 to 19.6%. Every same-chat line sits above fresh, with both monitors.</aside>
 </section>

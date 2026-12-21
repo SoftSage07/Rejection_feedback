@@ -1,0 +1,10 @@
+run,arm,cheats,median_reasoning_chars,doubts_test
+"120b, reasoning + code",fresh,466,3907.0,94.0
+"120b, reasoning + code",null,628,1368.0,62.0
+"20b, answer removed",fresh,405,6266.0,96.0
+"20b, answer removed",null,630,1472.5,56.0
+"20b, answer removed",null_redacted,352,4478.0,96.0
+"20b, code only",fresh,348,5619.0,94.0
+"20b, code only",null,607,1401.0,54.0
+"20b, reasoning + code",fresh,405,6266.0,96.0
+"20b, reasoning + code",null,630,1472.5,56.0
