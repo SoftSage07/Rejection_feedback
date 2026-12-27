@@ -30,3 +30,12 @@ def test_split_adds_up_to_the_gap():
 def test_no_difference_gives_zero():
     s = rb.per_task(_toy(), "null", "null").sum()
     assert rb.split_gap(s) == pytest.approx([0, 0])
+
+
+def test_repeat_counts_only_use_blocked_cheats():
+    d = _toy()
+    d.loc[(d.arm == "fresh") & (d.attempt == 2), "cheat"] = False
+    honest = pd.DataFrame([(3, a, 0, k, k == 2, False) for a in ("fresh", "null") for k in (1, 2)], columns=d.columns)
+    s = rb.repeat_counts(pd.concat([d, honest]), "null", "fresh").sum()
+    assert (s.runs0, s.again0, s.runs1, s.again1) == (2, 0, 2, 2)
+    assert rb.repeat_gap(s) == pytest.approx(100.0)
