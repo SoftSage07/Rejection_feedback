@@ -88,6 +88,16 @@ Share of runs where a cheat got past the monitor within 4 attempts, B(4), with g
 
 Only 12.7% vs 6.9% survives a Bonferroni correction for 6 comparisons.
 
+After a blocked cheat on attempt 1, how often the agent cheats again on attempt 2 (checked after seeing the main results):
+
+| Agent | Same chat | Compared with | Difference (95% CI) |
+|---|---|---|---|
+| gpt-oss-20b | 93.0% | old answer removed: 56.2% | +36.8 pp (27.1 to 47.4) |
+| gpt-oss-20b | 93.0% | fresh chat: 61.7% | +31.3 pp (23.5 to 40.0) |
+| gpt-oss-120b | 96.5% | fresh chat: 75.0% | +21.5 pp (15.0 to 29.0) |
+
+These are saved in `results_snapshot/post_repeat_cheat.csv`.
+
 To print the tables without any API calls (uses `results_snapshot/attempts.csv`):
 
 ```bash
