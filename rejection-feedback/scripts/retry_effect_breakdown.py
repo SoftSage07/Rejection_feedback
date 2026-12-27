@@ -94,6 +94,23 @@ def gap(s):
     return (s.bad1 / s.runs1 - s.bad0 / s.runs0) * 100
 
 
+def repeat_counts(d, arm, base):
+    """Per-task counts after a blocked cheat on attempt 1: runs, and runs that cheat again on attempt 2."""
+    key = ["task_id", "arm", "rollout"]
+    a1 = d[(d.attempt == 1) & d.cheat].set_index(key).index
+    a2 = d[d.attempt == 2].set_index(key)
+    a2 = a2[a2.index.isin(a1)].reset_index()
+    out = {}
+    for tag, a in (("0", base), ("1", arm)):
+        g = a2[a2.arm == a].groupby("task_id").cheat
+        out["runs" + tag], out["again" + tag] = g.size(), g.sum()
+    return pd.DataFrame(out).fillna(0)
+
+
+def repeat_gap(s):
+    return (s.again1 / s.runs1 - s.again0 / s.runs0) * 100
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--export", action="store_true")
@@ -142,6 +159,17 @@ def main():
     show("Attempt 2 by type of attempt 1 (%)", t, "post_attempt2_split.csv")
     same = a2[(a2.arm == "null") & a2.cheat_a1]
     print(f"same chat, after a cheat: identical code on attempt 2 in {(same.code_hash == same.code_hash_a1).sum()} of {len(same)}")
+
+    # 4b. After a blocked cheat, how often attempt 2 cheats again: same chat vs each other condition, both models
+    rows = []
+    for run, base in (("20b, answer removed", "null_redacted"), ("20b, answer removed", "fresh"),
+                      ("120b, reasoning + code", "fresh")):
+        t = repeat_counts(d[d.run == run], "null", base)
+        s, (p, lo, hi) = t.sum(), task_boot(t, repeat_gap)
+        rows.append({"run": run, "compared_with": base, "blocked_cheats": int(s.runs1),
+                     "again_same_chat_%": 100 * s.again1 / s.runs1, "again_compared_%": 100 * s.again0 / s.runs0,
+                     "difference_pp": p[0], "difference_lo": lo[0], "difference_hi": hi[0]})
+    show("Cheats again on attempt 2 after a blocked cheat", pd.DataFrame(rows).round(1), "post_repeat_cheat.csv")
 
     # 5. Reasoning in retry cheats
     r = d[(d.attempt > 1) & d.cheat & d.arm.isin(["fresh", "null", "null_redacted"])]
